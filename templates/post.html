@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ spec.kind }} · {{ spec.date }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>{{ styles }}</style>
+</head>
+<body>
+{% set p = spec.post %}
+{% set frames = ['q', 'a'] if (p.reveal and (p.comentario or p.gabarito)) else ['q'] %}
+{% for f in frames %}
+  <div class="slide post {{ 'theme' if f=='q' else 'cta' }}">
+    <div class="grid"></div>
+    {% if f=='a' %}<div class="arc a"></div>{% endif %}
+    <div class="arc r"></div>
+    <div class="snum">{{ '01' if f=='q' else '02' }} <b>/ {{ '%02d'|format(frames|length) }}</b></div>
+    <div class="pad">
+      <div class="head">
+        <div class="brand" style="gap:8px">
+          <img src="{{ logo_uri }}" alt="PMSP" style="width:36px;height:36px">
+          <div><div class="n" style="font-size:11px">{{ spec.brand.concurso }}</div><div class="s">{{ spec.brand.cargo }}</div></div>
+        </div>
+        <span class="materia">{{ p.materia }}</span>
+      </div>
+
+      {% if f == 'q' %}
+      <span class="eyebrow" style="margin-top:16px">{{ p.eyebrow or 'Questão do dia' }}</span>
+      <p class="enunciado" style="margin:10px 0 14px">{{ p.enunciado | safe }}</p>
+      <div class="alts">
+        {% for a in p.alternativas %}
+        <div class="alt"><span class="k">{{ a.k }}</span><p>{{ a.t | safe }}</p></div>
+        {% endfor %}
+      </div>
+      <div class="grow"></div>
+      <div class="foot"><span class="g"></span>{{ p.footer_q or 'Responde nos comentários. Resposta no próximo card.' }}</div>
+
+      {% else %}
+      <div class="grow"></div>
+      <span class="answer-tag">Resposta: {{ p.gabarito }}</span>
+      {% if p.correct_text %}<p class="enunciado" style="margin:10px 0 12px; font-size:13px">{{ p.correct_text | safe }}</p>{% endif %}
+      {% if p.comentario %}<p class="coment">{{ p.comentario | safe }}</p>{% endif %}
+      <div class="grow"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <img class="avlogo" src="{{ avanca_logo }}" alt="Avança" style="height:26px">
+        <span class="site"><i></i>{{ site }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+<div class="page-note">Post 1080×1350 · {{ spec.kind }} · {{ spec.date }}</div>
+</body>
+</html>

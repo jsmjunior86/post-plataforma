@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ spec.kind }} · {{ spec.date }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>{{ styles }}</style>
+</head>
+<body>
+{% for s in spec.slides %}
+  <div class="slide reels {{ 'cover' if s.type=='cover' else 'cta' if s.type=='cta' else 'theme' }}">
+    <div class="grid"></div>
+    {% if s.type in ['cover','cta'] %}<div class="arc a"></div>{% endif %}
+    <div class="arc r"></div>
+    <div class="snum">{{ '%02d'|format(loop.index) }} <b>/ {{ '%02d'|format(spec.slides|length) }}</b></div>
+    <div class="pad">
+
+    {% if s.type == 'cover' %}
+      <div class="brand">
+        <img src="{{ logo_uri }}" alt="PMSP">
+        <div><div class="n">{{ spec.brand.concurso }}</div><div class="s">{{ spec.brand.cargo }}</div></div>
+      </div>
+      {% if s.eyebrow %}<span class="eyebrow" style="margin-top:22px">{{ s.eyebrow }}</span>{% endif %}
+      <h2 class="big">{{ s.title | safe }}</h2>
+      {% if s.lede %}<p class="lede" style="margin-top:16px; max-width:280px">{{ s.lede | safe }}</p>{% endif %}
+      <div class="grow"></div>
+      {% if s.badge %}
+      <div class="datebox">
+        <div class="d">{{ s.badge.big | safe }}</div>
+        <div class="dl">{{ s.badge_note | safe }}</div>
+      </div>
+      {% endif %}
+
+    {% elif s.type == 'cta' %}
+      <div class="brand">
+        <img src="{{ logo_uri }}" alt="PMSP">
+        <div><div class="n">{{ spec.brand.concurso }}</div><div class="s">{{ spec.brand.cargo }}</div></div>
+      </div>
+      <div class="grow"></div>
+      {% if s.eyebrow %}<span class="eyebrow ai">{{ s.eyebrow }}</span>{% endif %}
+      <h2 class="big">{{ s.title | safe }}</h2>
+      <img class="avlogo" src="{{ avanca_logo }}" alt="Avança — plataforma de estudos" style="margin:14px 0 8px">
+      <span class="site"><i></i>{{ site }}</span>
+      {% if s.footnote %}<div class="foot" style="margin-top:10px"><span class="g"></span>{{ s.footnote | safe }}</div>{% endif %}
+
+    {% else %}
+      <span class="kicker {{ 'line' if s.kicker_style=='line' else '' }}">{{ s.kicker }}</span>
+      {% if s.label %}<div class="num mta">{{ s.label }}</div>{% endif %}
+      <h2 class="big">{{ s.title | safe }}</h2>
+      {% if s.why %}<p class="why" style="margin:12px 0 14px">{{ s.why | safe }}</p>{% endif %}
+      {% if s['items'] %}
+      <div class="recortes">
+        {% for it in s['items'] %}
+        <div class="rec"><span class="i">{{ it.i }}</span><p>{{ it.t | safe }}</p></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="grow"></div>
+      {% if s.chip %}
+      <div class="avanca">
+        <img class="mk" src="{{ avanca_mark }}" alt="Avança">
+        <div><div class="a">{{ s.chip.title or 'AVANÇA' }}</div><div class="b">{{ s.chip.sub }}</div></div>
+        {% if s.chip.score %}<div class="score"><div class="v">{{ s.chip.score }}<small>{{ s.chip.score_suffix or '/40' }}</small></div><div class="l">{{ s.chip.score_label or 'exemplo' }}</div></div>{% endif %}
+      </div>
+      {% endif %}
+    {% endif %}
+
+    </div>
+  </div>
+{% endfor %}
+<div class="page-note">Reels 1080×1920 · {{ spec.kind }} · {{ spec.date }} — capture cada card ou exporte via render.py</div>
+</body>
+</html>

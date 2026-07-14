@@ -1,0 +1,142 @@
+# PMSP Content Studio — instruções para o Claude Code
+
+Este projeto gera **1 conteúdo por dia** para as redes de um preparatório do concurso
+da **PM-SP (Soldado / VUNESP)**, promovendo a plataforma **Avança** (correção de redação com IA).
+
+A divisão de trabalho é proposital:
+- **O código** (`render.py`, `schedule.py`) cuida da agenda e da renderização em PNG no tamanho do Instagram.
+- **Você (Claude)** cuida do conteúdo: escolher o tema, escrever o texto, montar a questão. É aqui que está o valor.
+
+Nunca invente capacidade nova no código sem necessidade — o fluxo abaixo já resolve o dia.
+
+---
+
+## Rotina diária (o loop)
+
+Quando o usuário pedir "faz o conteúdo de hoje" (ou de uma data), siga nesta ordem:
+
+1. **Descubra a missão do dia**
+   `python schedule.py --json` → devolve `{date, format, kind, brief, suggested_spec}`.
+   Dias alternam entre **reels** (redação) e **post simples** (questão de matéria).
+
+2. **Evite repetição**
+   Olhe `content_bank.yaml` (o que já foi `usados`) e a pasta `output/` (o que já saiu).
+   Escolha um item ainda não usado. Ao usar, mova-o para `usados:` com a data no `content_bank.yaml`.
+
+3. **Escreva o spec JSON** seguindo o schema abaixo e as regras editoriais.
+   Salve em `content/<data>.<format>.<kind-curto>.json`.
+
+4. **Renderize**
+   `python render.py content/<arquivo>.json`
+   Saída: PNGs 1080×1920 (reels) ou 1080×1350 (post) em `output/<data>_<kind>/`.
+
+5. **Mostre o resultado** ao usuário (as imagens) e uma **legenda pronta pra colar** + 4-6 hashtags.
+   Pergunte se quer ajustar antes de publicar.
+
+---
+
+## Regras editoriais (não negociáveis)
+
+**Tom.** PT-BR direto, motivacional de concurseiro, sem clichê. Frases curtas. Trata o leitor por "você".
+Nada de emoji nas artes. Sentence case nos títulos.
+
+**Redação / VUNESP.** Dissertativo-argumentativo, até 30 linhas, escala 0–40 (habilita com 20).
+Temas de **atualidade e comportamento social**; a banca evita política-partidária direta.
+Estrutura ideal: introdução (tese) + 2 argumentos + conclusão.
+
+**Apostas são apostas.** Todo tema de redação é uma previsão — rotule sempre como
+"tema provável", nunca como certeza. Notas nos selos da Avança (ex.: "36/40") são **ilustrativas**.
+
+**⚠️ Direitos autorais — leia com atenção.**
+NÃO copie questões reais de provas da VUNESP nem enunciados de terceiros. As questões dos posts
+devem ser **originais, criadas por você no estilo da banca**. Se se inspirar numa questão real,
+reescreva enunciado e alternativas por completo. O mesmo vale para textos motivadores de redação:
+resuma/parafraseie, não cole trechos longos.
+
+**⚠️ Atualidades = verificar.** Para posts de "atualidades" ou temas ligados a fatos recentes,
+confirme os fatos (datas, nomes, números) antes de afirmar. Se não tiver certeza, escolha outro recorte.
+
+**Segurança pública com cuidado.** Ao tratar violência, feminicídio, racismo etc., foque em
+causas sociais e cidadania — nunca em detalhes gráficos ou instruções.
+
+**Marca.** Duas identidades convivem: **PMSP** (vermelho institucional + preto) e **Avança**
+(preto + dourado, com o ícone de cume). Regra de leitura: **vermelho = corporação, dourado = Avança**.
+A logo e o ícone da Avança já estão embutidos (`assets/logo-avanca.png`, `assets/mark-avanca.png`) e
+aparecem sozinhos no selo dos slides `point`, no slide `cta` e no card de resposta dos posts.
+O site `www.plataformaavanca.com.br` vem do campo `brand.site` (com esse padrão) e é renderizado
+automaticamente no CTA e na resposta. Não mude as cores nem troque os logos sem pedir.
+
+---
+
+## Schema do spec
+
+Todo campo de texto aceita HTML inline simples (`<br>`, `<b>`, `<span class='red'>`, `<span class='ai'>`).
+Use `<b>` para destacar palavra-chave (vira dourado) e `<span class='ai'>` para "Avança".
+
+### Reels (`format: "reels"`) — 3 a 5 slides
+```json
+{
+  "date": "AAAA-MM-DD",
+  "format": "reels",
+  "kind": "temas_provaveis | dicas_redacao | organizar_ideias | organizar_texto",
+  "brand": { "concurso": "PM · SÃO PAULO", "cargo": "Soldado · VUNESP", "site": "www.plataformaavanca.com.br" },
+  "slides": [
+    { "type": "cover", "eyebrow": "...", "title": "linha1<br><span class='red'>linha2</span>",
+      "lede": "1 frase de gancho", "badge": {"big": "20<br>SET"}, "badge_note": "<b>...</b><br>Arrasta →" },
+
+    { "type": "point", "kicker": "Dica 01", "kicker_style": "solid | line",
+      "label": "#01 · rótulo curto", "title": "Título<br>do slide",
+      "why": "1-2 frases. Use <b>destaque</b>.",
+      "items": [ {"i":"A","t":"..."}, {"i":"B","t":"..."} ],
+      "chip": { "sub": "linha da Avança", "score": "34", "score_label": "exemplo" } },
+
+    { "type": "cta", "eyebrow": "gancho final", "title": "Treine na <span class='ai'>Avança</span>...",
+      "footnote": "linha de reforço" }
+  ]
+}
+```
+Regras de composição: **1 slide cover + 2 a 3 slides point + 1 slide cta**.
+`chip` é opcional (use em 1-2 slides, não em todos). `items`: 2 a 3 por slide, texto curto (uma linha).
+
+### Post simples (`format: "post"`) — 1 ou 2 quadros
+```json
+{
+  "date": "AAAA-MM-DD",
+  "format": "post",
+  "kind": "questao_portugues | questao_matematica | ...",
+  "brand": { "concurso": "PM · SP", "cargo": "Soldado · VUNESP", "site": "www.plataformaavanca.com.br" },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Língua Portuguesa",
+    "enunciado": "Enunciado ORIGINAL no estilo VUNESP.",
+    "alternativas": [ {"k":"A","t":"..."}, {"k":"B","t":"..."}, {"k":"C","t":"..."},
+                      {"k":"D","t":"..."}, {"k":"E","t":"..."} ],
+    "gabarito": "B",
+    "correct_text": "repete a alternativa certa (opcional)",
+    "comentario": "por que é a B — curto e didático",
+    "reveal": true
+  }
+}
+```
+`reveal: true` gera um 2º quadro com a resposta. Para post de **tema/mini-explicação** (não questão),
+use o mesmo formato com poucas alternativas ou só enunciado + comentário.
+
+---
+
+## Comandos
+
+```bash
+python schedule.py                 # missão de hoje (legível)
+python schedule.py --json          # idem, em JSON (parseável)
+python schedule.py --days 7        # planejar a semana
+python render.py content/x.json    # gera os PNGs
+python render.py content/x.json --no-images   # só o preview.html
+```
+
+Setup (uma vez): `pip install -r requirements.txt && python -m playwright install chromium`.
+
+## Onde mexer
+- Texto/cor da marca → `brand.css`
+- Layout dos slides → `templates/reels.html`, `templates/post.html`
+- Regra da agenda (quais dias, qual rotação) → `schedule.py`
+- Banco de temas/dicas/matérias e controle de repetição → `content_bank.yaml`

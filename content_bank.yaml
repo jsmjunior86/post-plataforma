@@ -1,0 +1,69 @@
+# Banco editorial do PMSP Content Studio.
+# Serve de matéria-prima para o Claude e de controle p/ não repetir.
+# Ao usar um item, mova-o para "usados:" com a data (o Claude faz isso).
+
+banca:
+  nome: VUNESP
+  redacao:
+    tipo: dissertativo-argumentativo em prosa
+    linhas: ate 30
+    escala: 0 a 40 (habilita com 20)
+    zera_se: fuga ao tema, fuga ao gênero, plágio, identificação, ilegível
+    estilo: temas de atualidade e comportamento social; nada político-partidário direto
+    estrutura_ideal: 4 paragrafos (introducao + 2 argumentos + conclusao)
+
+redacao_temas:      # apostas fundamentadas — sempre rotular como "tema provável"
+  disponiveis:
+    - Inteligência artificial na sociedade (desinformação / trabalho / ética)
+    - Saúde mental e redes sociais (ansiedade, comparação, hiperconexão)
+    - Violência contra grupos vulneráveis (feminicídio, racismo, violência escolar)
+    - Crise climática e sustentabilidade (enchentes, eventos extremos)
+    - Desinformação e fake news na democracia
+    - Consumo consciente e cultura do descarte
+    - Envelhecimento da população e cuidado com idosos
+    - Cultura do cancelamento e liberdade de expressão
+  usados: []
+
+redacao_dicas:      # para reels "dicas_redacao"
+  disponiveis:
+    - Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
+    - No máximo 2 argumentos: profundidade vence quantidade
+    - Repertório legitima (dado, lei, autor) — mas sem citar de forma vaga
+    - Conclusão que retoma a tese e propõe/encaminha, nunca abre assunto novo
+    - Norma-padrão: evite 1ª e 2ª pessoa; a VUNESP penaliza
+    - Coesão: conectivos certos entre parágrafos (progressão textual)
+    - Não faça referência à própria prova ("como diz o texto I") — a banca penaliza
+    - Letra legível e margem: a IA não vê, mas o corretor humano vê
+  usados: []
+
+redacao_estrutura:  # para "organizar_ideias" e "organizar_texto"
+  organizar_ideias:
+    - Antes de escrever: defina TESE + 2 argumentos em 3 linhas de rascunho
+    - Pergunte "por quê?" duas vezes a cada argumento para achar profundidade
+    - Escolha argumentos de campos diferentes (social + histórico, p.ex.)
+  organizar_texto:
+    - Introdução: contextualiza + apresenta a tese (2-3 linhas)
+    - Desenvolvimento: 1 argumento por parágrafo, com dado/exemplo
+    - Conclusão: retoma tese + fecha (proposta ou síntese)
+    - Conectivos: além disso / por outro lado / portanto / dessa forma
+
+materias:           # para posts de questão — CRIAR questão ORIGINAL no estilo VUNESP
+  Língua Portuguesa:
+    - interpretação de texto
+    - classes de palavras e sintaxe
+    - crase, regência, concordância
+    - pontuação e coesão
+  Matemática:
+    - porcentagem e juros
+    - razão, proporção, regra de três
+    - raciocínio lógico / sequências
+    - análise de tabelas e gráficos
+  Atualidades:
+    - checar fatos recentes com o Claude antes de afirmar
+    - economia, meio ambiente, geopolítica, políticas públicas
+  Noções de Informática:
+    - navegadores, atalhos, e-mail
+    - Windows, pacote Office, segurança
+  Noções de Administração Pública:
+    - princípios (LIMPE), atos administrativos
+    - Lei de Acesso à Informação, servidores

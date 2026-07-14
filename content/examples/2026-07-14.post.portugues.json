@@ -1,0 +1,41 @@
+{
+  "date": "2026-07-14",
+  "format": "post",
+  "kind": "questao_portugues",
+  "brand": {
+    "concurso": "PM · SP",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa em que a vírgula foi empregada para <b>separar um aposto explicativo</b>:",
+    "alternativas": [
+      {
+        "k": "A",
+        "t": "O soldado, chegou cedo ao batalhão."
+      },
+      {
+        "k": "B",
+        "t": "Ana, a nova recruta, passou no teste físico."
+      },
+      {
+        "k": "C",
+        "t": "Estudou muito, e foi aprovado."
+      },
+      {
+        "k": "D",
+        "t": "Correu, nadou e descansou."
+      },
+      {
+        "k": "E",
+        "t": "Foi à prova, mas esqueceu o documento."
+      }
+    ],
+    "gabarito": "B",
+    "correct_text": "“Ana, <b>a nova recruta</b>, passou no teste.”",
+    "comentario": "O trecho entre vírgulas <b>explica</b> quem é Ana — é um aposto explicativo. Em A a vírgula separa indevidamente sujeito e verbo; C, D e E têm vírgulas de coordenação/enumeração.",
+    "reveal": true
+  }
+}
