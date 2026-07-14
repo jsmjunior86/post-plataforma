@@ -20,9 +20,20 @@ python -m playwright install chromium
 ```bash
 python schedule.py                                   # o que postar hoje
 python render.py content/examples/2026-07-13.reels.temas.json   # testa o pipeline
+python app.py                                         # painel local (ver abaixo)
 ```
 
 As imagens saem em `output/<data>_<kind>/`. Abra `preview.html` para ver tudo junto.
+
+## Painel local
+
+`python app.py` sobe um painel em `http://127.0.0.1:5000` (abre sozinho no navegador) com:
+
+- a missão do dia (o que `schedule.py` diria);
+- a lista de specs em `content/` com botão **Gerar imagens** (roda `render.py` sem terminal);
+- uma galeria de tudo que já foi renderizado em `output/`, com atalho **Abrir pasta**.
+
+É a forma recomendada de gerar e conferir o conteúdo no dia a dia, em vez de navegar pasta por pasta.
 
 ## No Claude Code
 
@@ -33,6 +44,8 @@ usado → escrever o spec JSON → renderizar → te mostrar as imagens + legend
 
 ```
 CLAUDE.md          # instruções do agente (o cérebro)
+app.py             # painel local (Flask) — gerar/ver conteúdo sem terminal
+webui/             # templates e CSS do painel
 brand.css          # design system (cores, tipografia, componentes)
 render.py          # spec JSON -> PNGs (Jinja2 + Playwright)
 schedule.py        # decide reels x post e faz a rotação

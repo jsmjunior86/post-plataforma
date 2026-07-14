@@ -1,4 +1,5 @@
 output/
+Publicações/
 __pycache__/
 *.pyc
 .DS_Store

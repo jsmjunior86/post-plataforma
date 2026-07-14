@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMSP Content Studio — painel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>PMSP Content Studio</h1>
+    <p>Painel local — gere e revise o conteúdo do dia sem abrir pasta por pasta.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="card mission">
+    <h2>Missão de hoje · {{ mission.date }} ({{ mission.weekday }})</h2>
+    <div class="mission-body">
+      <span class="badge badge-{{ mission.format }}">{{ mission.format|upper }}</span>
+      <strong>{{ mission.kind }}</strong>
+      <p>{{ mission.brief }}</p>
+      <code>{{ mission.suggested_spec }}</code>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Specs disponíveis</h2>
+    <table class="specs">
+      <thead>
+        <tr><th>Data</th><th>Formato</th><th>Tipo</th><th>Arquivo</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for s in specs %}
+        <tr>
+          <td>{{ s.date }}</td>
+          <td><span class="badge badge-{{ s.format }}">{{ s.format }}</span></td>
+          <td>{{ s.kind }}{% if s.is_example %} <span class="tag">exemplo</span>{% endif %}</td>
+          <td><code>{{ s.path }}</code></td>
+          <td>
+            {% if s.rendered %}
+              <span class="status ok">✓ gerado ({{ s.image_count }} img)</span>
+            {% else %}
+              <span class="status pending">não gerado</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('render') }}">
+              <input type="hidden" name="spec" value="{{ s.path }}">
+              <button type="submit">{{ "Gerar de novo" if s.rendered else "Gerar imagens" }}</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">Nenhum spec encontrado em content/.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Conteúdo gerado</h2>
+    {% for o in outputs %}
+    <div class="output">
+      <div class="output-head">
+        <h3>{{ o.slug }}</h3>
+        <div class="output-actions">
+          {% if o.has_preview %}
+            <a href="{{ url_for('img', filename=o.slug + '/preview.html') }}" target="_blank">Preview HTML</a>
+          {% endif %}
+          <a href="{{ url_for('open_folder', slug=o.slug) }}">Abrir pasta</a>
+        </div>
+      </div>
+      <div class="gallery">
+        {% for img_name in o.images %}
+        <a href="{{ url_for('img', filename=o.slug + '/' + img_name) }}" target="_blank">
+          <img src="{{ url_for('img', filename=o.slug + '/' + img_name) }}" alt="{{ img_name }}" loading="lazy">
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <p>Nada renderizado ainda. Gere um spec acima.</p>
+    {% endfor %}
+  </section>
+</body>
+</html>

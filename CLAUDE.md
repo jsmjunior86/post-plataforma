@@ -131,6 +131,7 @@ python schedule.py --json          # idem, em JSON (parseável)
 python schedule.py --days 7        # planejar a semana
 python render.py content/x.json    # gera os PNGs
 python render.py content/x.json --no-images   # só o preview.html
+python app.py                      # painel local: gerar/ver sem terminal (http://127.0.0.1:5000)
 ```
 
 Setup (uma vez): `pip install -r requirements.txt && python -m playwright install chromium`.
@@ -140,3 +141,4 @@ Setup (uma vez): `pip install -r requirements.txt && python -m playwright instal
 - Layout dos slides → `templates/reels.html`, `templates/post.html`
 - Regra da agenda (quais dias, qual rotação) → `schedule.py`
 - Banco de temas/dicas/matérias e controle de repetição → `content_bank.yaml`
+- Painel local (galeria + botão de gerar) → `app.py`, `webui/templates/dashboard.html`, `webui/static/style.css`
