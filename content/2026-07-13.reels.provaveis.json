@@ -1,0 +1,102 @@
+{
+  "date": "2026-07-13",
+  "format": "reels",
+  "kind": "temas_provaveis",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Concurso 2026",
+      "title": "A prova tá<br>chegando.<br><span class='red'>A redação<br>decide.</span>",
+      "lede": "São 40 pontos que separam quem passa de quem fica na reserva. E ela só é corrigida se você chegar lá.",
+      "badge": {
+        "big": "20<br>SET"
+      },
+      "badge_note": "<b>Data provável da prova.</b><br>Arrasta pro lado → 3 temas quentes + como treinar."
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 01",
+      "label": "#01 · Tecnologia + sociedade",
+      "title": "Inteligência<br>artificial na<br>sociedade",
+      "why": "Por que cai: é <b>o</b> assunto do momento e combina com o que a VUNESP ama — tecnologia ligada a comportamento e ética.",
+      "items": [
+        {
+          "i": "A",
+          "t": "Desinformação, deepfakes e o que é verdade online"
+        },
+        {
+          "i": "B",
+          "t": "IA no trabalho: substituir ou transformar?"
+        },
+        {
+          "i": "C",
+          "t": "Limites éticos: até onde a máquina decide"
+        }
+      ],
+      "chip": {
+        "sub": "Treine este tema e receba nota na hora",
+        "score": "36",
+        "score_label": "exemplo"
+      }
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 02",
+      "label": "#02 · Comportamento",
+      "title": "Saúde mental<br>e redes<br>sociais",
+      "why": "Por que cai: segue a linha da coletânea de 2025 (a “infantilização de adultos”). Tema social <b>seguro</b> e reflexivo.",
+      "items": [
+        {
+          "i": "A",
+          "t": "Redes, ansiedade e a saúde mental dos jovens"
+        },
+        {
+          "i": "B",
+          "t": "A cultura da comparação e da validação online"
+        },
+        {
+          "i": "C",
+          "t": "Hiperconexão e o vício em telas"
+        }
+      ],
+      "chip": {
+        "sub": "Correção por competência em segundos",
+        "score": "32",
+        "score_label": "exemplo"
+      }
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 03",
+      "kicker_style": "line",
+      "label": "#03 · Direitos e cidadania",
+      "title": "Violência contra<br>grupos<br>vulneráveis",
+      "why": "Por que cai: a banca já cobrou <b>feminicídio</b> e <b>racismo</b>, e a violência escolar bombou nas atualidades.",
+      "items": [
+        {
+          "i": "A",
+          "t": "Feminicídio e violência doméstica"
+        },
+        {
+          "i": "B",
+          "t": "Racismo estrutural e discriminação velada"
+        },
+        {
+          "i": "C",
+          "t": "Violência nas escolas"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Não escreva no escuro",
+      "title": "Treine agora na <span class='ai'>Avança</span> e chega pronto no dia 20/09.",
+      "footnote": "IA que corrige no padrão VUNESP · aponta erros · dá sua nota"
+    }
+  ]
+}
