@@ -108,6 +108,7 @@ Regras de composição: **1 slide cover + 2 a 3 slides point + 1 slide cta**.
   "date": "AAAA-MM-DD",
   "format": "post",
   "kind": "questao_portugues | questao_matematica | ...",
+  "theme": "dark | light",
   "brand": { "concurso": "PM · SP", "cargo": "Soldado · VUNESP", "site": "www.plataformaavanca.com.br" },
   "post": {
     "eyebrow": "Questão do dia",
@@ -124,6 +125,11 @@ Regras de composição: **1 slide cover + 2 a 3 slides point + 1 slide cta**.
 ```
 `reveal: true` gera um 2º quadro com a resposta. Para post de **tema/mini-explicação** (não questão),
 use o mesmo formato com poucas alternativas ou só enunciado + comentário.
+
+`theme` é opcional — se omitido, o post sai no padrão escuro de sempre. Use `"theme": "light"`
+pra gerar em **fundo branco** mantendo o mesmo padrão de arte (grade, arcos, selos) com as cores
+de texto ajustadas pra contraste. Escolha por post, sem pedir confirmação — as duas opções convivem.
+(Reels não tem essa variante; continuam sempre no fundo escuro.)
 
 ---
 

@@ -13,7 +13,7 @@
 {% set p = spec.post %}
 {% set frames = ['q', 'a'] if (p.reveal and (p.comentario or p.gabarito)) else ['q'] %}
 {% for f in frames %}
-  <div class="slide post {{ 'theme' if f=='q' else 'cta' }}">
+  <div class="slide post {{ 'theme' if f=='q' else 'cta' }} {{ 'light' if spec.theme=='light' else '' }}">
     <div class="grid"></div>
     {% if f=='a' %}<div class="arc a"></div>{% endif %}
     <div class="arc r"></div>
