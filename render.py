@@ -28,6 +28,10 @@ OUTPUT = ROOT / "output"
 SCALE = 3
 DIMS = {"reels": (360, 640), "post": (360, 450)}
 
+# quanto cada slide fica na tela (segundos) no vídeo do reels, por tipo
+SLIDE_HOLD = {"cover": 3.2, "point": 3.6, "cta": 3.8}
+TRANSITION = 0.45  # duração do crossfade entre slides
+
 
 def data_uri(path: Path) -> str:
     b64 = base64.b64encode(path.read_bytes()).decode()
@@ -69,10 +73,51 @@ def shoot(html_path: Path, out_dir: Path, fmt: str) -> list[Path]:
     return paths
 
 
+def render_video(imgs: list[Path], slides: list[dict], out_path: Path) -> Path:
+    """Monta um MP4 (1080x1920) a partir dos PNGs dos slides, com crossfade entre eles."""
+    import subprocess
+    from imageio_ffmpeg import get_ffmpeg_exe
+
+    durations = [float(s.get("hold", SLIDE_HOLD.get(s.get("type"), 3.4))) for s in slides]
+    n = len(imgs)
+    trans = TRANSITION
+
+    cmd = [get_ffmpeg_exe(), "-y"]
+    for img, d in zip(imgs, durations):
+        cmd += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(img)]
+    cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+
+    prev = "0:v"
+    offset = 0.0
+    filters = []
+    for i in range(1, n):
+        offset += durations[i - 1] - trans
+        label = f"v{i}"
+        filters.append(f"[{prev}][{i}:v]xfade=transition=fade:duration={trans:.3f}:offset={offset:.3f}[{label}]")
+        prev = label
+    total = offset + durations[-1] if n > 1 else durations[0]
+
+    # fade final pra preto, pra não cortar seco no último slide
+    fade_start = max(total - 0.3, 0.0)
+    filters.append(f"[{prev}]fade=t=out:st={fade_start:.3f}:d=0.3[vout]")
+
+    cmd += [
+        "-filter_complex", ";".join(filters),
+        "-map", "[vout]",
+        "-map", f"{n}:a",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+        "-c:a", "aac", "-shortest",
+        str(out_path),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return out_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec", help="caminho do spec .json")
     ap.add_argument("--no-images", action="store_true", help="só gera o HTML de preview")
+    ap.add_argument("--no-video", action="store_true", help="reels: gera só os PNGs, sem o MP4")
     args = ap.parse_args()
 
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
@@ -94,6 +139,12 @@ def main():
     imgs = shoot(html_path, out_dir, fmt)
     for pth in imgs:
         print(f"PNG   -> {pth}")
+
+    if fmt == "reels" and not args.no_video:
+        video_path = out_dir / "reels.mp4"
+        render_video(imgs, spec.get("slides", []), video_path)
+        print(f"MP4   -> {video_path}")
+
     print(f"\nPronto: {len(imgs)} imagem(ns) em {out_dir}")
 
 

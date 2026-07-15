@@ -76,9 +76,17 @@
           {% if o.has_preview %}
             <a href="{{ url_for('img', filename=o.slug + '/preview.html') }}" target="_blank">Preview HTML</a>
           {% endif %}
+          {% if o.video %}
+            <a href="{{ url_for('img', filename=o.slug + '/' + o.video) }}" target="_blank">Baixar MP4</a>
+          {% endif %}
           <a href="{{ url_for('open_folder', slug=o.slug) }}">Abrir pasta</a>
         </div>
       </div>
+      {% if o.video %}
+      <video class="reels-video" controls loop playsinline
+             src="{{ url_for('img', filename=o.slug + '/' + o.video) }}">
+      </video>
+      {% endif %}
       <div class="gallery">
         {% for img_name in o.images %}
         <a href="{{ url_for('img', filename=o.slug + '/' + img_name) }}" target="_blank">

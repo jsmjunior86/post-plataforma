@@ -112,6 +112,15 @@ button:hover { filter: brightness(1.1); }
   border: 1px solid var(--border);
 }
 
+.reels-video {
+  display: block;
+  height: 360px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
 .flashes { margin-bottom: 20px; }
 .flash {
   padding: 10px 16px;

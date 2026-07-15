@@ -29,6 +29,10 @@ Quando o usuário pedir "faz o conteúdo de hoje" (ou de uma data), siga nesta o
 4. **Renderize**
    `python render.py content/<arquivo>.json`
    Saída: PNGs 1080×1920 (reels) ou 1080×1350 (post) em `output/<data>_<kind>/`.
+   Para **reels**, também gera `reels.mp4` (mesma resolução, crossfade entre slides,
+   áudio mudo) — é o arquivo pra publicar como Reels de verdade, não como carrossel.
+   Cada tipo de slide tem um tempo de tela padrão (`cover`/`point`/`cta` em `render.py`);
+   dá pra sobrescrever num slide específico com `"hold": <segundos>` no spec.
 
 5. **Mostre o resultado** ao usuário (as imagens) e uma **legenda pronta pra colar** + 4-6 hashtags.
    Pergunte se quer ajustar antes de publicar.
@@ -129,8 +133,9 @@ use o mesmo formato com poucas alternativas ou só enunciado + comentário.
 python schedule.py                 # missão de hoje (legível)
 python schedule.py --json          # idem, em JSON (parseável)
 python schedule.py --days 7        # planejar a semana
-python render.py content/x.json    # gera os PNGs
+python render.py content/x.json    # gera os PNGs (+ reels.mp4 se for reels)
 python render.py content/x.json --no-images   # só o preview.html
+python render.py content/x.json --no-video    # reels: só os PNGs, sem o MP4
 python app.py                      # painel local: gerar/ver sem terminal (http://127.0.0.1:5000)
 ```
 

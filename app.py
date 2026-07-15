@@ -70,11 +70,13 @@ def list_outputs():
         pngs = sorted(folder.glob("*.png"))
         if not pngs:
             continue
+        video = folder / "reels.mp4"
         outputs.append({
             "slug": folder.name,
             "folder": str(folder),
             "images": [p.name for p in pngs],
             "has_preview": (folder / "preview.html").exists(),
+            "video": video.name if video.exists() else None,
         })
     return outputs
 
