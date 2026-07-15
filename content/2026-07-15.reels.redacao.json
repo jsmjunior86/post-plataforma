@@ -1,0 +1,64 @@
+{
+  "date": "2026-07-15",
+  "format": "reels",
+  "kind": "dicas_redacao",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Redação VUNESP",
+      "title": "O que pontua.<br><span class='red'>O que zera.</span>",
+      "lede": "3 regras que decidem se sua redação passa dos 20 pontos ou some no zero técnico."
+    },
+    {
+      "type": "point",
+      "kicker": "Dica 01",
+      "kicker_style": "solid",
+      "label": "#01 · Introdução",
+      "title": "Mostre sua tese<br>logo de cara",
+      "why": "O corretor não vai <b>caçar</b> seu ponto de vista no meio do texto. Apresente a tese já na introdução.",
+      "items": [
+        { "i": "Como", "t": "Contextualize em 1 frase e diga sua posição na seguinte" },
+        { "i": "Evite", "t": "Enrolar o parágrafo inteiro sem se posicionar" }
+      ],
+      "chip": {
+        "sub": "A Avança aponta se sua tese ficou clara",
+        "score": "34",
+        "score_label": "exemplo"
+      }
+    },
+    {
+      "type": "point",
+      "kicker": "Dica 02",
+      "label": "#02 · Desenvolvimento",
+      "title": "Menos argumento,<br>mais profundidade",
+      "why": "Dois argumentos bem explicados valem mais que três rasos. <b>Profundidade vence quantidade.</b>",
+      "items": [
+        { "i": "A", "t": "Escolha 2 argumentos de campos diferentes (social + histórico, por ex.)" },
+        { "i": "B", "t": "Traga dado, lei ou autor — mas sem citar de forma vaga" }
+      ]
+    },
+    {
+      "type": "point",
+      "kicker": "Dica 03",
+      "kicker_style": "line",
+      "label": "#03 · Cuidado",
+      "title": "Isso a banca<br>penaliza",
+      "why": "Detalhes pequenos custam pontos preciosos na correção.",
+      "items": [
+        { "i": "A", "t": "1ª e 2ª pessoa ('eu acho', 'você já parou pra pensar') — use norma-padrão" },
+        { "i": "B", "t": "Referência à própria prova ('como diz o texto I') — a banca penaliza" }
+      ]
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Treine antes da prova",
+      "title": "Escreva, receba nota e corrija com a <span class='ai'>Avança</span>.",
+      "footnote": "Correção por competência, no padrão VUNESP, em segundos."
+    }
+  ]
+}

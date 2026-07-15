@@ -35,9 +35,18 @@ redacao_dicas:      # para reels "dicas_redacao"
     - Conclusão que retoma a tese e propõe/encaminha, nunca abre assunto novo
     - Norma-padrão: evite 1ª e 2ª pessoa; a VUNESP penaliza
     - Coesão: conectivos certos entre parágrafos (progressão textual)
-    - Não faça referência à própria prova ("como diz o texto I") — a banca penaliza
     - Letra legível e margem: a IA não vê, mas o corretor humano vê
-  usados: []
+  usados:
+    - dica: Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
+      data: 2026-07-15
+    - dica: No máximo 2 argumentos — profundidade vence quantidade
+      data: 2026-07-15
+    - dica: Repertório legitima (dado, lei, autor) — mas sem citar de forma vaga
+      data: 2026-07-15
+    - dica: Norma-padrão — evite 1ª e 2ª pessoa; a VUNESP penaliza
+      data: 2026-07-15
+    - dica: Não faça referência à própria prova ("como diz o texto I") — a banca penaliza
+      data: 2026-07-15
 
 redacao_estrutura:  # para "organizar_ideias" e "organizar_texto"
   organizar_ideias:
