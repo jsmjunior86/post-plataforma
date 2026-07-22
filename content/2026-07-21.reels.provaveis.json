@@ -1,0 +1,76 @@
+{
+  "date": "2026-07-21",
+  "format": "reels",
+  "kind": "temas_provaveis",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Concurso 2026",
+      "title": "3 temas que<br>podem cair<br><span class='red'>na sua redação</span>",
+      "lede": "Ano de eleição, clima instável e uma sociedade que envelhece. A VUNESP não escreve no vácuo — ela lê o noticiário.",
+      "badge": {
+        "big": "20<br>SET"
+      },
+      "badge_note": "<b>Data provável da prova.</b><br>Arrasta pro lado → os 3 temas + como treinar."
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 01",
+      "kicker_style": "solid",
+      "label": "#01 · Democracia e tecnologia",
+      "title": "Desinformação<br>e fake news<br>na democracia",
+      "why": "Por que cai: <b>2026 é ano de eleição</b> — presidente, governador, câmara e senado. A banca ama tema de atualidade que também é cidadania.",
+      "items": [
+        { "i": "A", "t": "Fake news e o voto: como a mentira vira decisão política" },
+        { "i": "B", "t": "Redes sociais, algoritmo e bolhas de opinião" },
+        { "i": "C", "t": "Educação midiática: o antídoto contra a desinformação" }
+      ],
+      "chip": {
+        "sub": "Treine este tema e receba nota na hora",
+        "score": "35",
+        "score_label": "exemplo"
+      }
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 02",
+      "label": "#02 · Meio ambiente",
+      "title": "Crise climática<br>e sustentabilidade",
+      "why": "Por que cai: enchentes e eventos extremos viraram rotina no noticiário. Tema social, urgente e <b>sem viés partidário</b> — combina com o perfil VUNESP.",
+      "items": [
+        { "i": "A", "t": "Eventos climáticos extremos e a resposta do poder público" },
+        { "i": "B", "t": "O papel do cidadão no consumo consciente" },
+        { "i": "C", "t": "Cidades despreparadas: infraestrutura x clima" }
+      ],
+      "chip": {
+        "sub": "Correção por competência em segundos",
+        "score": "33",
+        "score_label": "exemplo"
+      }
+    },
+    {
+      "type": "point",
+      "kicker": "Tema provável 03",
+      "kicker_style": "line",
+      "label": "#03 · Direitos e cidadania",
+      "title": "Envelhecimento<br>da população e<br>cuidado com idosos",
+      "why": "Por que cai: o Brasil envelhece rápido e o Estatuto do Idoso segue atual. Tema de <b>comportamento social</b> que a banca não cansa de cobrar.",
+      "items": [
+        { "i": "A", "t": "Quem cuida de quem cuidou: o papel da família e do Estado" },
+        { "i": "B", "t": "Solidão e invisibilidade social do idoso" },
+        { "i": "C", "t": "Acessibilidade e respeito nos espaços públicos" }
+      ]
+    },
+    {
+      "type": "cta",
+      "eyebrow": "Não escreva no escuro",
+      "title": "Treine agora na <span class='ai'>Avança</span> e chega pronto no dia 20/09.",
+      "footnote": "IA que corrige no padrão VUNESP · aponta erros · dá sua nota"
+    }
+  ]
+}

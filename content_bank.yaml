@@ -14,10 +14,7 @@ banca:
 
 redacao_temas:      # apostas fundamentadas — sempre rotular como "tema provável"
   disponiveis:
-    - Crise climática e sustentabilidade (enchentes, eventos extremos)
-    - Desinformação e fake news na democracia
     - Consumo consciente e cultura do descarte
-    - Envelhecimento da população e cuidado com idosos
     - Cultura do cancelamento e liberdade de expressão
   usados:
     - tema: Inteligência artificial na sociedade (desinformação / trabalho / ética)
@@ -26,6 +23,12 @@ redacao_temas:      # apostas fundamentadas — sempre rotular como "tema prová
       data: 2026-07-13
     - tema: Violência contra grupos vulneráveis (feminicídio, racismo, violência escolar)
       data: 2026-07-13
+    - tema: Desinformação e fake news na democracia (eleições 2026)
+      data: 2026-07-21
+    - tema: Crise climática e sustentabilidade (enchentes, eventos extremos)
+      data: 2026-07-21
+    - tema: Envelhecimento da população e cuidado com idosos
+      data: 2026-07-21
 
 redacao_dicas:      # para reels "dicas_redacao"
   disponiveis:
