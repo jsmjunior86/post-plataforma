@@ -1,0 +1,26 @@
+{
+  "date": "2026-07-18",
+  "format": "post",
+  "kind": "questao_atualidades",
+  "brand": {
+    "concurso": "PM · SP",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Atualidades",
+    "enunciado": "Em julho de 2026, o Ministério da Fazenda divulgou o Boletim Macrofiscal com as novas projeções para a economia brasileira. O documento <b>manteve</b> a estimativa de crescimento do PIB e <b>revisou para cima</b> a projeção de inflação (IPCA). Quais são, respectivamente, esses dois números?",
+    "alternativas": [
+      { "k": "A", "t": "1,8% de PIB e 4,5% de IPCA" },
+      { "k": "B", "t": "2,3% de PIB e 4,5% de IPCA" },
+      { "k": "C", "t": "2,3% de PIB e 5,1% de IPCA" },
+      { "k": "D", "t": "3,1% de PIB e 5,1% de IPCA" },
+      { "k": "E", "t": "1,2% de PIB e 5,1% de IPCA" }
+    ],
+    "gabarito": "C",
+    "correct_text": "2,3% de crescimento do PIB e 5,1% de IPCA.",
+    "comentario": "O boletim da Secretaria de Política Econômica manteve o PIB em <b>2,3%</b> e revisou o IPCA de 4,5% para <b>5,1%</b> — sinal de pressão inflacionária no radar da economia.",
+    "reveal": true
+  }
+}
