@@ -18,9 +18,13 @@ import webbrowser
 from datetime import date
 from pathlib import Path
 
-from flask import Flask, abort, flash, redirect, render_template, send_from_directory, url_for
+from dotenv import load_dotenv
+from flask import Flask, abort, flash, redirect, render_template, request, send_from_directory, url_for
 
+import instagram
 from schedule import assignment
+
+load_dotenv()
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -71,12 +75,21 @@ def list_outputs():
         if not pngs:
             continue
         video = folder / "reels.mp4"
+        caption_file = folder / "caption.txt"
+        if video.exists():
+            publish_mode = "Reels"
+        elif len(pngs) == 1:
+            publish_mode = "Imagem única"
+        else:
+            publish_mode = f"Carrossel ({len(pngs)} imagens)"
         outputs.append({
             "slug": folder.name,
             "folder": str(folder),
             "images": [p.name for p in pngs],
             "has_preview": (folder / "preview.html").exists(),
             "video": video.name if video.exists() else None,
+            "caption": caption_file.read_text(encoding="utf-8") if caption_file.exists() else "",
+            "publish_mode": publish_mode,
         })
     return outputs
 
@@ -94,8 +107,6 @@ def index():
 
 @app.route("/render", methods=["POST"])
 def render():
-    from flask import request
-
     spec_rel = request.form.get("spec", "")
     spec_path = (ROOT / spec_rel).resolve()
     if not spec_path.is_file() or CONTENT.resolve() not in spec_path.parents:
@@ -109,6 +120,27 @@ def render():
         flash(f"Imagens geradas a partir de {spec_path.name}.", "ok")
     else:
         flash(f"Falha ao gerar {spec_path.name}: {result.stderr.strip()[-400:]}", "erro")
+    return redirect(url_for("index"))
+
+
+@app.route("/publish/<path:slug>", methods=["POST"])
+def publish(slug):
+    out_dir = (OUTPUT / slug).resolve()
+    if OUTPUT.resolve() not in out_dir.parents or not out_dir.is_dir():
+        abort(404)
+
+    caption = request.form.get("caption", "").strip()
+    (out_dir / "caption.txt").write_text(caption, encoding="utf-8")
+
+    try:
+        result = instagram.publish_output(slug, caption)
+    except instagram.PublishError as exc:
+        flash(f"Falha ao publicar {slug}: {exc}", "erro")
+    except Exception as exc:  # erro inesperado (rede, subprocess, etc.)
+        flash(f"Falha ao publicar {slug}: {str(exc)[-400:]}", "erro")
+    else:
+        link = result.get("permalink") or f"media id {result.get('media_id')}"
+        flash(f"Publicado no Instagram: {link}", "ok")
     return redirect(url_for("index"))
 
 

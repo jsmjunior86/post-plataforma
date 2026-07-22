@@ -3,3 +3,6 @@ playwright>=1.40
 PyYAML>=6.0
 flask>=3.0
 imageio-ffmpeg>=0.4.9
+requests>=2.31
+Pillow>=10.0
+python-dotenv>=1.0

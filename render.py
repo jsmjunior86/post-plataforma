@@ -10,6 +10,8 @@ O spec define format ("reels" | "post") e os slides/quadros. O código:
   1. injeta o design system (brand.css) e a logo (data URI) no template Jinja
   2. escreve um HTML standalone em output/<data>_<kind>/preview.html
   3. tira screenshot de cada .slide -> PNG 1080x1920 (reels) ou 1080x1350 (post)
+  4. pra reels, grava o próprio preview.html em modo player (?play=1, ver templates/reels.html)
+     tocando a timeline com crossfade real em CSS -> reels.mp4
 
 Todo o texto vem do spec — a criatividade é do Claude, a montagem é daqui.
 """
@@ -30,7 +32,8 @@ DIMS = {"reels": (360, 640), "post": (360, 450)}
 
 # quanto cada slide fica na tela (segundos) no vídeo do reels, por tipo
 SLIDE_HOLD = {"cover": 3.2, "point": 3.6, "cta": 3.8}
-TRANSITION = 0.45  # duração do crossfade entre slides
+TRANSITION = 0.45  # duração do crossfade entre slides (CSS, tocado ao vivo no player)
+FADE_OUT = 0.30    # duração do fade final pra preto
 
 
 def data_uri(path: Path) -> str:
@@ -46,6 +49,12 @@ def build_html(spec: dict) -> str:
     )
     fmt = spec.get("format", "reels")
     template = env.get_template(f"{fmt}.html")
+    holds_ms = None
+    if fmt == "reels":
+        holds_ms = [
+            int(round(float(s.get("hold", SLIDE_HOLD.get(s.get("type"), 3.4))) * 1000))
+            for s in spec.get("slides", [])
+        ]
     return template.render(
         spec=spec,
         styles=BRAND_CSS.read_text(),
@@ -53,6 +62,9 @@ def build_html(spec: dict) -> str:
         avanca_logo=data_uri(LOGO_AVANCA),
         avanca_mark=data_uri(MARK_AVANCA),
         site=spec.get("brand", {}).get("site", "www.plataformaavanca.com.br"),
+        holds_ms=holds_ms,
+        transition_ms=int(round(TRANSITION * 1000)),
+        fade_out_ms=int(round(FADE_OUT * 1000)),
     )
 
 
@@ -73,43 +85,72 @@ def shoot(html_path: Path, out_dir: Path, fmt: str) -> list[Path]:
     return paths
 
 
-def render_video(imgs: list[Path], slides: list[dict], out_path: Path) -> Path:
-    """Monta um MP4 (1080x1920) a partir dos PNGs dos slides, com crossfade entre eles."""
-    import subprocess
-    from imageio_ffmpeg import get_ffmpeg_exe
-
-    durations = [float(s.get("hold", SLIDE_HOLD.get(s.get("type"), 3.4))) for s in slides]
-    n = len(imgs)
-    trans = TRANSITION
-
-    cmd = [get_ffmpeg_exe(), "-y"]
-    for img, d in zip(imgs, durations):
-        cmd += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(img)]
-    cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
-
-    prev = "0:v"
+def compute_total_ms(durations: list[float], trans: float = TRANSITION) -> int:
+    """Duração total da timeline (slide 1 até o fade final), mesma conta usada pelo player JS."""
+    n = len(durations)
+    if n == 0:
+        return 0
     offset = 0.0
-    filters = []
     for i in range(1, n):
         offset += durations[i - 1] - trans
-        label = f"v{i}"
-        filters.append(f"[{prev}][{i}:v]xfade=transition=fade:duration={trans:.3f}:offset={offset:.3f}[{label}]")
-        prev = label
     total = offset + durations[-1] if n > 1 else durations[0]
+    return int(round(total * 1000))
 
-    # fade final pra preto, pra não cortar seco no último slide
-    fade_start = max(total - 0.3, 0.0)
-    filters.append(f"[{prev}]fade=t=out:st={fade_start:.3f}:d=0.3[vout]")
 
-    cmd += [
-        "-filter_complex", ";".join(filters),
-        "-map", "[vout]",
-        "-map", f"{n}:a",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
-        "-c:a", "aac", "-shortest",
-        str(out_path),
-    ]
-    subprocess.run(cmd, check=True, capture_output=True)
+def record_video(html_path: Path, out_dir: Path, slides: list[dict]) -> Path:
+    """Grava o preview.html em modo player (?play=1) — o próprio HTML/CSS toca a timeline
+    (crossfade real entre slides), o Playwright só grava a tela. Depois transcodifica pra MP4
+    com uma trilha de áudio muda (exigida pelo Reels)."""
+    import shutil
+    import subprocess
+    from imageio_ffmpeg import get_ffmpeg_exe
+    from playwright.sync_api import sync_playwright
+
+    w, h = DIMS["reels"]
+    durations = [float(s.get("hold", SLIDE_HOLD.get(s.get("type"), 3.4))) for s in slides]
+    total_ms = compute_total_ms(durations)
+
+    raw_dir = out_dir / "_video_raw"
+    raw_dir.mkdir(exist_ok=True)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            # o gravador de vídeo do Playwright ignora device_scale_factor e captura no
+            # tamanho real do viewport (CSS px) — pedir record_video_size maior só cria uma
+            # moldura vazia ao redor, sem ampliar o conteúdo. Por isso grava em 360x640 e
+            # quem amplia pro tamanho final (1080x1920) é o ffmpeg, no transcode abaixo.
+            context = browser.new_context(
+                viewport={"width": w, "height": h},
+                record_video_dir=str(raw_dir),
+                record_video_size={"width": w, "height": h},
+            )
+            page = context.new_page()
+            page.goto(f"{html_path.as_uri()}?play=1")
+            # o próprio player avisa quando a timeline (fade-out incluso) termina
+            page.wait_for_function("window.__playerDone === true", timeout=total_ms + 15000)
+            context.close()
+            raw_path = Path(page.video.path())
+            browser.close()
+
+        out_path = out_dir / "reels.mp4"
+        # a gravação começa antes da navegação (Playwright já filma a aba abrindo o arquivo
+        # local), então sobra um trecho morto de carregamento no início. Como sabemos a
+        # duração exata da timeline, pegamos só os últimos total_ms segundos do bruto —
+        # janela que corresponde exatamente ao que o player realmente tocou.
+        cmd = [
+            get_ffmpeg_exe(), "-y",
+            "-sseof", f"-{total_ms / 1000:.3f}",
+            "-i", str(raw_path),
+            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-vf", f"scale={w * SCALE}:{h * SCALE}:flags=lanczos",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-shortest",
+            str(out_path),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True)
+    finally:
+        shutil.rmtree(raw_dir, ignore_errors=True)
     return out_path
 
 
@@ -141,8 +182,7 @@ def main():
         print(f"PNG   -> {pth}")
 
     if fmt == "reels" and not args.no_video:
-        video_path = out_dir / "reels.mp4"
-        render_video(imgs, spec.get("slides", []), video_path)
+        video_path = record_video(html_path, out_dir, spec.get("slides", []))
         print(f"MP4   -> {video_path}")
 
     print(f"\nPronto: {len(imgs)} imagem(ns) em {out_dir}")

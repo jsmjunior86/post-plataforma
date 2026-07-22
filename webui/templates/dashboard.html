@@ -71,7 +71,7 @@
     {% for o in outputs %}
     <div class="output">
       <div class="output-head">
-        <h3>{{ o.slug }}</h3>
+        <h3>{{ o.slug }} <span class="tag">{{ o.publish_mode }}</span></h3>
         <div class="output-actions">
           {% if o.has_preview %}
             <a href="{{ url_for('img', filename=o.slug + '/preview.html') }}" target="_blank">Preview HTML</a>
@@ -94,6 +94,11 @@
         </a>
         {% endfor %}
       </div>
+      <form method="post" action="{{ url_for('publish', slug=o.slug) }}"
+            class="publish-form" onsubmit="return confirm('Publicar no Instagram agora?');">
+        <textarea name="caption" placeholder="Legenda + hashtags...">{{ o.caption }}</textarea>
+        <button type="submit">Publicar no Instagram</button>
+      </form>
     </div>
     {% else %}
     <p>Nada renderizado ainda. Gere um spec acima.</p>

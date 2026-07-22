@@ -21,8 +21,8 @@ body{
 
 /* ---------- SLIDE ---------- */
 .slide{position:relative; overflow:hidden; background:var(--ink); isolation:isolate}
-.slide.reels{width:360px; height:640px; border-radius:22px}
-.slide.post{width:360px; height:450px; border-radius:22px}
+.slide.reels{width:360px; height:640px}
+.slide.post{width:360px; height:450px}
 .slide::after{content:""; position:absolute; inset:0; border-radius:inherit;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); pointer-events:none; z-index:6}
 

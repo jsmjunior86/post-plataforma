@@ -121,6 +121,26 @@ button:hover { filter: brightness(1.1); }
   background: #000;
 }
 
+.publish-form {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.publish-form textarea {
+  flex: 1;
+  min-height: 72px;
+  resize: vertical;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.publish-form button { flex-shrink: 0; }
+
 .flashes { margin-bottom: 20px; }
 .flash {
   padding: 10px 16px;

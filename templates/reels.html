@@ -8,10 +8,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>{{ styles }}</style>
+<style>
+/* Modo player: ativado só com ?play=1 (render.py grava isso como reels.mp4).
+   Empilha os slides no mesmo lugar da tela e cruza a opacidade entre eles —
+   é a própria timeline em CSS/JS lá embaixo que decide quando trocar. */
+body.player{padding:0; gap:0; overflow:hidden}
+body.player .page-note{display:none}
+body.player .slide{position:fixed; inset:0; margin:0; opacity:0; transition:opacity {{ transition_ms }}ms linear}
+body.player .slide.is-visible{opacity:1; z-index:1}
+</style>
 </head>
 <body>
 {% for s in spec.slides %}
-  <div class="slide reels {{ 'cover' if s.type=='cover' else 'cta' if s.type=='cta' else 'theme' }}">
+  <div class="slide reels {{ 'cover' if s.type=='cover' else 'cta' if s.type=='cta' else 'theme' }}{{ ' is-visible' if loop.index0 == 0 else '' }}"
+       {% if holds_ms %}data-hold="{{ holds_ms[loop.index0] }}"{% endif %}>
     <div class="grid"></div>
     {% if s.type in ['cover','cta'] %}<div class="arc a"></div>{% endif %}
     <div class="arc r"></div>
@@ -72,5 +82,43 @@
   </div>
 {% endfor %}
 <div class="page-note">Reels 1080×1920 · {{ spec.kind }} · {{ spec.date }} — capture cada card ou exporte via render.py</div>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get('play') !== '1') return;
+  document.body.classList.add('player');
+
+  var TRANS = {{ transition_ms }};
+  var FADE_OUT = {{ fade_out_ms }};
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var durations = slides.map(function(el){ return parseFloat(el.dataset.hold || '3400'); });
+
+  function start(){
+    var starts = [0];
+    for (var i = 1; i < slides.length; i++) {
+      starts.push(starts[i - 1] + durations[i - 1] - TRANS);
+    }
+    for (var i = 1; i < slides.length; i++) {
+      (function(i){
+        setTimeout(function(){
+          slides[i - 1].classList.remove('is-visible');
+          slides[i].classList.add('is-visible');
+        }, starts[i]);
+      })(i);
+    }
+    var total = starts[starts.length - 1] + durations[durations.length - 1];
+    var last = slides[slides.length - 1];
+    setTimeout(function(){
+      last.style.transitionDuration = FADE_OUT + 'ms';
+      last.classList.remove('is-visible');
+    }, Math.max(total - FADE_OUT, 0));
+    // sinaliza pro render.py (Playwright) que a timeline acabou, pra ele parar de gravar
+    setTimeout(function(){ window.__playerDone = true; }, total);
+  }
+
+  // slide 1 já entra visível no HTML — começa a timeline na hora. Esperar as fontes aqui
+  // (document.fonts.ready) empurraria o vídeo inteiro pra frente pelo tempo de download.
+  start();
+})();
+</script>
 </body>
 </html>

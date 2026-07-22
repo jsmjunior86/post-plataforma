@@ -35,7 +35,9 @@ Quando o usuário pedir "faz o conteúdo de hoje" (ou de uma data), siga nesta o
    dá pra sobrescrever num slide específico com `"hold": <segundos>` no spec.
 
 5. **Mostre o resultado** ao usuário (as imagens) e uma **legenda pronta pra colar** + 4-6 hashtags.
-   Pergunte se quer ajustar antes de publicar.
+   Pergunte se quer ajustar antes de publicar. Salve também a legenda final em
+   `output/<slug>/caption.txt` — o painel local (`app.py`) lê esse arquivo pra pré-preencher
+   o campo de legenda do botão "Publicar no Instagram".
 
 ---
 
@@ -146,6 +148,8 @@ python app.py                      # painel local: gerar/ver sem terminal (http:
 ```
 
 Setup (uma vez): `pip install -r requirements.txt && python -m playwright install chromium`.
+Pra publicar direto no Instagram pelo painel, copie `.env.example` pra `.env` e preencha
+`IG_USER_ID`, `IG_ACCESS_TOKEN` e `BLOB_READ_WRITE_TOKEN` — nunca comite o `.env`.
 
 ## Onde mexer
 - Texto/cor da marca → `brand.css`
@@ -153,3 +157,4 @@ Setup (uma vez): `pip install -r requirements.txt && python -m playwright instal
 - Regra da agenda (quais dias, qual rotação) → `schedule.py`
 - Banco de temas/dicas/matérias e controle de repetição → `content_bank.yaml`
 - Painel local (galeria + botão de gerar) → `app.py`, `webui/templates/dashboard.html`, `webui/static/style.css`
+- Publicação no Instagram (upload pro Vercel Blob + Graph API) → `instagram.py`
