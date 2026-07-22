@@ -1,0 +1,27 @@
+{
+  "date": "2026-07-22",
+  "format": "post",
+  "kind": "questao_adm_publica",
+  "theme": "light",
+  "brand": {
+    "concurso": "PM · SP",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Noções de Administração Pública",
+    "enunciado": "Um edital de licitação é divulgado só em mural interno, <b>sem publicar no Diário Oficial</b>. Isso fere diretamente qual princípio da Administração Pública?",
+    "alternativas": [
+      { "k": "A", "t": "Legalidade" },
+      { "k": "B", "t": "Impessoalidade" },
+      { "k": "C", "t": "Moralidade" },
+      { "k": "D", "t": "Publicidade" },
+      { "k": "E", "t": "Eficiência" }
+    ],
+    "gabarito": "D",
+    "correct_text": "Publicidade.",
+    "comentario": "O princípio da <b>publicidade</b> (art. 37 da CF, um dos 5 do LIMPE) exige que atos administrativos — como editais de licitação — sejam divulgados em veículo oficial, garantindo transparência e ampla concorrência. Divulgar só em mural interno quebra isso. Não confunda com impessoalidade (tratar todos sem favorecimento pessoal) nem legalidade (agir só dentro do que a lei permite): aqui falta é divulgação, não autorização legal ou favorecimento.",
+    "reveal": true
+  }
+}
