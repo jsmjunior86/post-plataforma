@@ -1,0 +1,26 @@
+{
+  "date": "2026-07-20",
+  "format": "post",
+  "kind": "questao_informatica",
+  "brand": {
+    "concurso": "PM · SP",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Noções de Informática",
+    "enunciado": "Durante o plantão, um policial percebe que o computador da viatura está lento e quer verificar rapidamente, pelo <b>Gerenciador de Tarefas</b> do Windows, quais programas estão consumindo mais processamento — sem tirar as mãos do teclado. Qual atalho abre o Gerenciador de Tarefas diretamente, sem passar por telas intermediárias?",
+    "alternativas": [
+      { "k": "A", "t": "Ctrl + Alt + Del" },
+      { "k": "B", "t": "Alt + F4" },
+      { "k": "C", "t": "Ctrl + Shift + Esc" },
+      { "k": "D", "t": "Windows + R" },
+      { "k": "E", "t": "Ctrl + Alt + T" }
+    ],
+    "gabarito": "C",
+    "correct_text": "Ctrl + Shift + Esc.",
+    "comentario": "<b>Ctrl + Shift + Esc</b> abre o Gerenciador de Tarefas direto. Ctrl+Alt+Del leva a uma tela intermediária (bloquear, trocar usuário, Gerenciador de Tarefas entre as opções) — funciona, mas não é direto. Alt+F4 fecha janelas/programas.",
+    "reveal": true
+  }
+}
