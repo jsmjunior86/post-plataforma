@@ -33,12 +33,12 @@ redacao_temas:      # apostas fundamentadas — sempre rotular como "tema prová
 redacao_dicas:      # para reels "dicas_redacao"
   disponiveis:
     - Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
-    - No máximo 2 argumentos: profundidade vence quantidade
+    - No máximo 2 argumentos — profundidade vence quantidade
     - Repertório legitima (dado, lei, autor) — mas sem citar de forma vaga
     - Conclusão que retoma a tese e propõe/encaminha, nunca abre assunto novo
-    - Norma-padrão: evite 1ª e 2ª pessoa; a VUNESP penaliza
-    - Coesão: conectivos certos entre parágrafos (progressão textual)
-    - Letra legível e margem: a IA não vê, mas o corretor humano vê
+    - Norma-padrão — evite 1ª e 2ª pessoa; a VUNESP penaliza
+    - Coesão — conectivos certos entre parágrafos (progressão textual)
+    - Letra legível e margem — a IA não vê, mas o corretor humano vê
   usados:
     - dica: Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
       data: 2026-07-15
@@ -53,14 +53,14 @@ redacao_dicas:      # para reels "dicas_redacao"
 
 redacao_estrutura:  # para "organizar_ideias" e "organizar_texto"
   organizar_ideias:
-    - Antes de escrever: defina TESE + 2 argumentos em 3 linhas de rascunho
+    - Antes de escrever — defina TESE + 2 argumentos em 3 linhas de rascunho
     - Pergunte "por quê?" duas vezes a cada argumento para achar profundidade
     - Escolha argumentos de campos diferentes (social + histórico, p.ex.)
   organizar_texto:
-    - Introdução: contextualiza + apresenta a tese (2-3 linhas)
-    - Desenvolvimento: 1 argumento por parágrafo, com dado/exemplo
-    - Conclusão: retoma tese + fecha (proposta ou síntese)
-    - Conectivos: além disso / por outro lado / portanto / dessa forma
+    - Introdução — contextualiza + apresenta a tese (2-3 linhas)
+    - Desenvolvimento — 1 argumento por parágrafo, com dado/exemplo
+    - Conclusão — retoma tese + fecha (proposta ou síntese)
+    - Conectivos — além disso / por outro lado / portanto / dessa forma
 
 materias:           # para posts de questão — CRIAR questão ORIGINAL no estilo VUNESP
   Língua Portuguesa:

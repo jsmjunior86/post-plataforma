@@ -145,11 +145,21 @@ python render.py content/x.json    # gera os PNGs (+ reels.mp4 se for reels)
 python render.py content/x.json --no-images   # só o preview.html
 python render.py content/x.json --no-video    # reels: só os PNGs, sem o MP4
 python app.py                      # painel local: gerar/ver sem terminal (http://127.0.0.1:5000)
+python auto_generate.py            # gera o conteúdo de hoje sozinho, via API (sem abrir o Claude Code)
+python auto_generate.py --date 2026-07-23
+python auto_generate.py --no-render   # só o JSON, sem chamar o render.py
 ```
 
 Setup (uma vez): `pip install -r requirements.txt && python -m playwright install chromium`.
 Pra publicar direto no Instagram pelo painel, copie `.env.example` pra `.env` e preencha
 `IG_USER_ID`, `IG_ACCESS_TOKEN` e `BLOB_READ_WRITE_TOKEN` — nunca comite o `.env`.
+Pra usar o `auto_generate.py`, preencha também `ANTHROPIC_API_KEY` no `.env`.
+
+**`auto_generate.py`** faz a mesma parte editorial que você faz comigo numa conversa —
+mas chamando a API da Claude direto, sem terminal do Claude Code aberto. Ele só GERA e
+RENDERIZA, nunca publica sozinho (revise imagem e legenda antes). Dias de
+"questao_atualidades" ficam de fora — a checagem de fatos recentes exige atenção humana,
+então esse dia continua sendo gerado numa conversa normal comigo.
 
 ## Onde mexer
 - Texto/cor da marca → `brand.css`
@@ -158,3 +168,4 @@ Pra publicar direto no Instagram pelo painel, copie `.env.example` pra `.env` e 
 - Banco de temas/dicas/matérias e controle de repetição → `content_bank.yaml`
 - Painel local (galeria + botão de gerar) → `app.py`, `webui/templates/dashboard.html`, `webui/static/style.css`
 - Publicação no Instagram (upload pro Vercel Blob + Graph API) → `instagram.py`
+- Geração automática via API (sem Claude Code) → `auto_generate.py`
