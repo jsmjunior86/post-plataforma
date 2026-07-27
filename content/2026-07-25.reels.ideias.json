@@ -1,0 +1,82 @@
+{
+  "date": "2026-07-25",
+  "format": "reels",
+  "kind": "organizar_ideias",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Redação PM-SP",
+      "kicker": "Organizar ideias",
+      "kicker_style": "solid",
+      "title": "Organize as ideias<br>antes de escrever",
+      "lede": "3 linhas de rascunho separam quem trava de quem manda uma redação nota alta."
+    },
+    {
+      "type": "point",
+      "label": "Passo 1",
+      "title": "Rascunhe tese + 2 argumentos",
+      "why": "Escrever sem plano é onde a maioria se perde no meio do texto. Defina o rumo primeiro.",
+      "items": [
+        {
+          "i": "Tese",
+          "t": "Em 1 frase, qual sua posição sobre o tema."
+        },
+        {
+          "i": "Arg 1",
+          "t": "Primeiro motivo que sustenta sua tese."
+        },
+        {
+          "i": "Arg 2",
+          "t": "Segundo motivo, de um ângulo diferente."
+        }
+      ],
+      "footnote": "Gaste 3 minutos aqui. Você economiza 20 depois."
+    },
+    {
+      "type": "point",
+      "label": "Passo 2",
+      "title": "Pergunte \"por quê?\" duas vezes",
+      "why": "Argumento raso não pontua. Cavar dois níveis leva você da opinião pra <b>análise</b>.",
+      "items": [
+        {
+          "i": "1º",
+          "t": "Por que isso acontece? Ache a causa direta."
+        },
+        {
+          "i": "2º",
+          "t": "Por que essa causa existe? Chegou na raiz social."
+        }
+      ],
+      "footnote": "A segunda resposta costuma ser o coração do seu parágrafo."
+    },
+    {
+      "type": "point",
+      "label": "Passo 3",
+      "title": "Argumentos de campos diferentes",
+      "why": "Dois argumentos parecidos viram repetição. Campos distintos mostram <b>repertório</b>.",
+      "items": [
+        {
+          "i": "Social",
+          "t": "Como o problema afeta a convivência e a cidadania."
+        },
+        {
+          "i": "Histórico",
+          "t": "Como o passado explica o cenário de hoje."
+        }
+      ],
+      "footnote": "Social, histórico, econômico, cultural: escolha dois."
+    },
+    {
+      "type": "cta",
+      "label": "Bora treinar",
+      "title": "Escreveu? Manda pra correção",
+      "lede": "Rascunhe a tese, cave o porquê e escreva. O <span class='ai'>Avança</span> corrige na escala VUNESP e mostra onde seu argumento afundou.",
+      "footnote": "Treino com feedback vira nota."
+    }
+  ]
+}
