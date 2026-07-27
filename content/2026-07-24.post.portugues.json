@@ -1,0 +1,42 @@
+{
+  "date": "2026-07-24",
+  "format": "post",
+  "kind": "questao_portugues",
+  "brand": {
+    "concurso": "PM · SP",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "post": {
+    "eyebrow": "Questão do dia",
+    "materia": "Língua Portuguesa",
+    "enunciado": "Assinale a alternativa em que a palavra destacada foi acentuada pela <b>mesma regra</b> de <b>“herói”</b>:",
+    "alternativas": [
+      {
+        "k": "A",
+        "t": "café"
+      },
+      {
+        "k": "B",
+        "t": "lâmpada"
+      },
+      {
+        "k": "C",
+        "t": "chapéu"
+      },
+      {
+        "k": "D",
+        "t": "saída"
+      },
+      {
+        "k": "E",
+        "t": "público"
+      }
+    ],
+    "gabarito": "C",
+    "comentario": "“Herói” é oxítona terminada em ditongo aberto (-ói), acentuada por essa regra. <b>“Chapéu”</b> segue a mesma lógica: ditongo aberto (-éu). Café (A) é oxítona em -e; lâmpada (B) e público (E) são proparoxítonas; saída (D) tem acento por hiato.",
+    "correct_text": "Resposta: C — chapéu",
+    "reveal": true
+  },
+  "theme": "dark"
+}
