@@ -30,6 +30,24 @@
       <p>{{ mission.brief }}</p>
       <code>{{ mission.suggested_spec }}</code>
     </div>
+    {% if mission.is_atualidades %}
+      <p class="mission-note">
+        "Atualidades" fica de fora da geração automática — checar fatos recentes exige
+        atenção humana. Gere esse dia numa conversa com o Claude Code.
+      </p>
+    {% elif not mission.has_api_key %}
+      <p class="mission-note">
+        Preencha <code>ANTHROPIC_API_KEY</code> no <code>.env</code> pra habilitar a
+        geração automática deste card.
+      </p>
+    {% else %}
+      <form method="post" action="{{ url_for('auto_generate') }}" class="auto-generate-form"
+            onsubmit="var b=this.querySelector('button'); b.disabled=true; b.textContent='Gerando... (pode levar até 1 min)'; return true;">
+        <button type="submit">
+          {{ "Gerar de novo com IA" if mission.already_generated else "Gerar com IA agora" }}
+        </button>
+      </form>
+    {% endif %}
   </section>
 
   <section class="card">

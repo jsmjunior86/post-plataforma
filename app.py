@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "output"
 RENDER = ROOT / "render.py"
+AUTO_GENERATE = ROOT / "auto_generate.py"
 
 app = Flask(__name__, template_folder="webui/templates", static_folder="webui/static")
 app.secret_key = "pmsp-content-studio-local"  # painel local, sem exposição externa
@@ -97,6 +98,9 @@ def list_outputs():
 @app.route("/")
 def index():
     mission = assignment(date.today())
+    mission["already_generated"] = (ROOT / mission["suggested_spec"]).is_file()
+    mission["is_atualidades"] = mission["kind"] == "questao_atualidades"
+    mission["has_api_key"] = bool(os.environ.get("ANTHROPIC_API_KEY"))
     return render_template(
         "dashboard.html",
         mission=mission,
@@ -120,6 +124,25 @@ def render():
         flash(f"Imagens geradas a partir de {spec_path.name}.", "ok")
     else:
         flash(f"Falha ao gerar {spec_path.name}: {result.stderr.strip()[-400:]}", "erro")
+    return redirect(url_for("index"))
+
+
+@app.route("/auto_generate", methods=["POST"])
+def auto_generate():
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        flash("Falta ANTHROPIC_API_KEY no .env — preencha e reinicie o painel.", "erro")
+        return redirect(url_for("index"))
+
+    result = subprocess.run(
+        [sys.executable, str(AUTO_GENERATE)],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode == 0:
+        flash("Conteúdo do dia gerado e renderizado — revise antes de publicar.", "ok")
+    elif "questao_atualidades" in result.stdout:
+        flash(result.stdout.strip()[-500:], "erro")
+    else:
+        flash(f"Falha ao gerar automaticamente: {result.stderr.strip()[-500:]}", "erro")
     return redirect(url_for("index"))
 
 

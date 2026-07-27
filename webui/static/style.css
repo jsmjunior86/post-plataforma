@@ -32,6 +32,16 @@ body {
 .card h2 { margin-top: 0; font-size: 1.1rem; }
 
 .mission-body p { color: var(--muted); margin: 8px 0; }
+
+.auto-generate-form { margin-top: 14px; }
+.mission-note { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+.mission-note code {
+  background: #0d0f14;
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
 .mission-body code {
   background: #0d0f14;
   padding: 2px 8px;

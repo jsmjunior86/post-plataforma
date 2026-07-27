@@ -207,19 +207,47 @@ REELS_TOOL = {
                     "properties": {
                         "type": {"type": "string", "enum": ["cover", "point", "cta"]},
                         "eyebrow": {"type": "string"},
-                        "title": {"type": "string"},
+                        "title": {
+                            "type": "string",
+                            "description": (
+                                "Título grande do slide (h2). Obrigatório em todo slide 'point' e "
+                                "'cta' — sem ele o slide fica com um espaço vazio no lugar do título. "
+                                "Aceita <br> pra quebrar linha."
+                            ),
+                        },
                         "lede": {"type": "string"},
                         "badge": {"type": "object", "properties": {"big": {"type": "string"}}},
                         "badge_note": {"type": "string"},
                         "kicker": {"type": "string"},
                         "kicker_style": {"type": "string", "enum": ["solid", "line"]},
                         "label": {"type": "string"},
-                        "why": {"type": "string"},
+                        "why": {
+                            "type": "string",
+                            "description": (
+                                "1-2 frases logo abaixo do título de um slide 'point', explicando o "
+                                "porquê/contexto. Obrigatório em todo slide 'point' — não deixe de fora."
+                            ),
+                        },
                         "items": {
                             "type": "array",
+                            "description": "2-3 itens curtos por slide 'point', cada um com 'i' e 't'.",
                             "items": {
                                 "type": "object",
-                                "properties": {"i": {"type": "string"}, "t": {"type": "string"}},
+                                "properties": {
+                                    "i": {
+                                        "type": "string",
+                                        "description": (
+                                            "Rótulo CURTO do item — uma letra (A, B), número (1, 2) ou "
+                                            "no máximo 2 palavras (ex.: 'Como', 'Evite'). NUNCA a frase "
+                                            "inteira — isso vai num selo pequeno ao lado do texto."
+                                        ),
+                                    },
+                                    "t": {
+                                        "type": "string",
+                                        "description": "O texto/explicação do item (1 frase curta) — isso é o conteúdo principal, não o 'i'.",
+                                    },
+                                },
+                                "required": ["i", "t"],
                             },
                         },
                         "chip": {
@@ -283,6 +311,16 @@ def used_items_txt(bank, category_key, item_key):
     return "\n".join(f"- {u}" for u in used) or "(nenhum ainda)"
 
 
+REELS_SLIDE_RULES = """
+
+REGRAS DE CADA SLIDE (importante, já causou slide quebrado):
+- Todo slide "point" PRECISA ter "title" (título grande) e "why" (1-2 frases de \
+contexto/porquê) — sem os dois o slide fica com espaço vazio no lugar do título.
+- Em "items", o campo "i" é um rótulo CURTO (uma letra, número, ou no máximo 2 \
+palavras — ex.: "A", "1", "Como", "Evite"), nunca a frase inteira. O campo "t" é o \
+texto/explicação (1 frase curta). Não inverta os dois."""
+
+
 def build_reels_user_prompt(mission, date_str, bank):
     kind = mission["kind"]
     if kind == "temas_provaveis":
@@ -310,7 +348,7 @@ Para cada tema: explique em 1-2 frases por que é provável (fatos/contexto reai
 atuais, sem inventar números), rotule como "tema provável" (nunca certeza), e dê \
 2-3 recortes/ângulos curtos de argumento (items). Use no máximo 1-2 chips (Avança) \
 no total, não em todos os slides. Escreva a legenda + 4-6 hashtags. Chame a \
-ferramenta emit_reels com o resultado final."""
+ferramenta emit_reels com o resultado final.{REELS_SLIDE_RULES}"""
 
     if kind == "dicas_redacao":
         pool, missing = pick_bank_pool(bank, "redacao_dicas", "dica", 4)
@@ -333,7 +371,7 @@ Dicas disponíveis no banco (ainda não usadas), escolha e agrupe em 1 slide cov
 slide cta:
 {pool_txt}{extra}
 
-Escreva a legenda + 4-6 hashtags. Chame a ferramenta emit_reels com o resultado final."""
+Escreva a legenda + 4-6 hashtags. Chame a ferramenta emit_reels com o resultado final.{REELS_SLIDE_RULES}"""
 
     # organizar_ideias / organizar_texto — conteúdo estrutural estático, sem banco
     estrutura = bank["redacao_estrutura"][kind]
@@ -349,7 +387,7 @@ Baseie-se nestes pontos (reescreva com suas palavras, não copie literalmente):
 
 Monte 1 slide cover + 2-3 slides point + 1 slide cta. Escreva a legenda + 4-6 \
 hashtags. Chame a ferramenta emit_reels com o resultado final (new_bank_items \
-vazio — este kind não usa o banco)."""
+vazio — este kind não usa o banco).{REELS_SLIDE_RULES}"""
 
 
 def call_claude(client, user_prompt, tool):
