@@ -35,10 +35,7 @@ redacao_dicas:      # para reels "dicas_redacao"
     - Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
     - No máximo 2 argumentos — profundidade vence quantidade
     - Repertório legitima (dado, lei, autor) — mas sem citar de forma vaga
-    - Conclusão que retoma a tese e propõe/encaminha, nunca abre assunto novo
     - Norma-padrão — evite 1ª e 2ª pessoa; a VUNESP penaliza
-    - Coesão — conectivos certos entre parágrafos (progressão textual)
-    - Letra legível e margem — a IA não vê, mas o corretor humano vê
   usados:
     - dica: Tese clara na introdução — sem enrolar, o corretor precisa achar seu ponto de vista
       data: 2026-07-15
@@ -51,6 +48,30 @@ redacao_dicas:      # para reels "dicas_redacao"
     - dica: Não faça referência à própria prova ("como diz o texto I") — a banca penaliza
       data: 2026-07-15
 
+    - dica: Conclusão que retoma a tese e propõe/encaminha, nunca abre assunto novo
+      data: 2026-07-23
+    - dica: Coesão — conectivos certos entre parágrafos (progressão textual)
+      data: 2026-07-23
+    - dica: Letra legível e margem — a IA não vê, mas o corretor humano vê
+      data: 2026-07-23
+    - dica: Ortografia e acentuação — revise as últimas 3 linhas antes de entregar, é onde o erro escapa
+      data: 2026-07-23
+    - dica: Rascunhe tese e argumentos em 5 minutos antes de escrever a versão final
+      data: 2026-07-23
+    - dica: 'Conte as linhas e distribua: introdução 4, cada argumento 9, conclusão 4'
+      data: 2026-07-23
+    - dica: Um parágrafo, uma ideia — não misture dois argumentos no mesmo bloco
+      data: 2026-07-23
+    - dica: Comece cada parágrafo com tópico frasal e desenvolva depois
+      data: 2026-07-23
+    - dica: Só coloque título se a banca pedir — título fraco desperdiça linha
+      data: 2026-07-23
+    - dica: 'Proposta de intervenção viável: aponte quem faz e como'
+      data: 2026-07-23
+    - dica: Leia o enunciado até o fim e grife o recorte exato do tema — fugir do foco zera a redação
+      data: 2026-07-23
+    - dica: Todo argumento precisa de sustentação (dado, causa, consequência) e voltar a amarrar na tese
+      data: 2026-07-23
 redacao_estrutura:  # para "organizar_ideias" e "organizar_texto"
   organizar_ideias:
     - Antes de escrever — defina TESE + 2 argumentos em 3 linhas de rascunho

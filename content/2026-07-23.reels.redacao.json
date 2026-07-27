@@ -1,0 +1,92 @@
+{
+  "date": "2026-07-23",
+  "format": "reels",
+  "kind": "dicas_redacao",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Redação VUNESP",
+      "kicker": "Dicas práticas",
+      "kicker_style": "solid",
+      "title": "4 detalhes que salvam sua nota na redação",
+      "lede": "Pequenos ajustes que separam o texto medíocre do texto que passa dos 20 pontos."
+    },
+    {
+      "type": "point",
+      "label": "01",
+      "title": "Título e conclusão: cada linha conta",
+      "why": "Você tem 30 linhas. Não gaste nenhuma à toa nem entregue uma <b>conclusão</b> pela metade.",
+      "items": [
+        {
+          "i": "Título",
+          "t": "Só coloque se a banca pedir. Título fraco desperdiça linha."
+        },
+        {
+          "i": "Feche",
+          "t": "A conclusão retoma a tese e encaminha. Não deixe pontas soltas."
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "label": "02",
+      "title": "Intervenção que funciona de verdade",
+      "why": "A parte final vale ponto. Proposta vaga não convence — a banca quer <b>viabilidade</b>.",
+      "items": [
+        {
+          "i": "Quem",
+          "t": "Aponte o agente: escola, família, Estado, mídia."
+        },
+        {
+          "i": "Como",
+          "t": "Diga o meio concreto pra resolver, sem frase genérica."
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "label": "03",
+      "title": "Leia o enunciado até o fim",
+      "why": "Fugir do tema zera. Um recorte mal lido joga sua redação inteira fora do <b>foco</b>.",
+      "items": [
+        {
+          "i": "Recorte",
+          "t": "Grife o comando: qual aspecto exato o tema pede."
+        },
+        {
+          "i": "Cheque",
+          "t": "Antes de entregar, confira se respondeu ao que foi pedido."
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "label": "04",
+      "title": "Argumento sem prova é só opinião",
+      "why": "Afirmar não basta. Todo argumento precisa de <b>sustentação</b> pra ter peso.",
+      "items": [
+        {
+          "i": "Dado",
+          "t": "Sustente cada ideia com fato, causa ou consequência."
+        },
+        {
+          "i": "Amarre",
+          "t": "Ligue o argumento de volta à sua tese, sem soltar no ar."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "kicker": "Treine agora",
+      "kicker_style": "solid",
+      "title": "Escreva hoje e receba a correção",
+      "lede": "O <span class='ai'>Avança</span> corrige sua redação no padrão VUNESP e mostra exatamente onde você perde ponto.",
+      "footnote": "Escala 0-40 — habilita com 20"
+    }
+  ]
+}
