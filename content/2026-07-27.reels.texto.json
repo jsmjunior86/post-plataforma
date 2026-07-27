@@ -1,0 +1,86 @@
+{
+  "date": "2026-07-27",
+  "format": "reels",
+  "kind": "organizar_texto",
+  "brand": {
+    "concurso": "PM · SÃO PAULO",
+    "cargo": "Soldado · VUNESP",
+    "site": "www.plataformaavanca.com.br"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Redação PM-SP",
+      "kicker_style": "solid",
+      "eyebrow": "VUNESP · dissertativo-argumentativo",
+      "title": "Como organizar o<br>texto da redação",
+      "lede": "Introdução, desenvolvimento e conclusão no lugar certo. É isso que separa nota 20 de nota 40."
+    },
+    {
+      "type": "point",
+      "kicker": "Passo 1",
+      "title": "Introdução que apresenta a tese",
+      "why": "A banca precisa saber logo o que você defende. Contextualize o tema e cravar sua posição em 2 ou 3 linhas.",
+      "items": [
+        {
+          "i": "1",
+          "t": "Abra situando o tema no cenário atual, sem enrolar."
+        },
+        {
+          "i": "2",
+          "t": "Feche o parágrafo com a <b>tese</b>: sua opinião clara."
+        },
+        {
+          "i": "Evite",
+          "t": "Começar com pergunta ou frase de efeito vazia."
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "kicker": "Passo 2",
+      "title": "Desenvolvimento: um argumento por parágrafo",
+      "why": "Cada parágrafo defende uma ideia só. Assim o corretor acompanha seu raciocínio sem se perder.",
+      "items": [
+        {
+          "i": "A",
+          "t": "Um <b>argumento</b> central por parágrafo, bem delimitado."
+        },
+        {
+          "i": "B",
+          "t": "Sustente com dado, exemplo ou fato real."
+        },
+        {
+          "i": "C",
+          "t": "Ligue de volta à tese antes de virar o parágrafo."
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "kicker": "Passo 3",
+      "title": "Conclusão e conectivos que amarram tudo",
+      "why": "O fechamento retoma sua tese e a coesão guia a leitura. Sem conectivo, o texto vira lista solta de frases.",
+      "items": [
+        {
+          "i": "Fim",
+          "t": "Retome a <b>tese</b> e feche com síntese ou proposta."
+        },
+        {
+          "i": "Some",
+          "t": "Use 'além disso' e 'dessa forma' pra encadear."
+        },
+        {
+          "i": "Vira",
+          "t": "'Por outro lado' e 'portanto' marcam contraste e efeito."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "kicker": "Bora treinar",
+      "title": "Escreva e receba a correção",
+      "lede": "Manda sua redação na <span class='ai'>Avança</span>. A IA aponta onde a estrutura falhou e te mostra como subir a nota."
+    }
+  ]
+}
